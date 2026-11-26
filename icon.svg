@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#084298"/>
+  <rect x="44" y="44" width="424" height="424" rx="72" fill="#0d6efd" fill-opacity="0.25"/>
+  <text x="256" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="130" font-weight="800" fill="#ffeb3b">BỤC</text>
+  <text x="256" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff">2.2 - 5.7</text>
+</svg>

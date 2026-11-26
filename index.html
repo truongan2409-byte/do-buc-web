@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#084298" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Đo Bục" />
+  <title>Đo Bục</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <button type="button" id="btnLog" class="log-card" aria-label="Mở sổ lịch sử">
+        <span id="lblHistoryBadge" class="log-badge">Sổ: 0</span>
+        <span id="lblTotal" class="log-total">0</span>
+      </button>
+
+      <div class="roll-group">
+        <span class="roll-label">Mã cuộn</span>
+        <div class="roll-controls">
+          <button type="button" id="btnRollMinus" class="step-btn" aria-label="Giảm mã cuộn">-</button>
+          <input id="inpRoll" type="text" class="roll-input" placeholder="Mã" autocomplete="off" />
+          <button type="button" id="btnRollPlus" class="step-btn" aria-label="Tăng mã cuộn">+</button>
+        </div>
+      </div>
+
+      <button type="button" id="btnSave" class="save-btn">Lưu &amp; Mới</button>
+    </header>
+
+    <!-- Stats Section -->
+    <section class="stats-grid" aria-label="Thống kê">
+      <div id="cardMinT" class="stat-card">
+        <span class="stat-title">Min</span>
+        <span id="valMinT" class="stat-val">0.00</span>
+      </div>
+      <div id="cardMinCao" class="stat-card">
+        <span class="stat-title">Min - 10%</span>
+        <span id="valMinCao" class="stat-val">0.00</span>
+      </div>
+
+      <div id="cardMaxT" class="stat-card">
+        <span class="stat-title">Max</span>
+        <span id="valMaxT" class="stat-val">0.00</span>
+      </div>
+      <div id="cardMaxCao" class="stat-card">
+        <span class="stat-title">Max - 10%</span>
+        <span id="valMaxCao" class="stat-val">0.00</span>
+      </div>
+
+      <div id="cardAvgT" class="stat-card">
+        <span class="stat-title">Trung bình</span>
+        <span id="valAvgT" class="stat-val">0.00</span>
+      </div>
+      <div id="cardAvgCao" class="stat-card">
+        <span class="stat-title">TB - 10%</span>
+        <span id="valAvgCao" class="stat-val">0.00</span>
+      </div>
+    </section>
+
+    <!-- Navigation & Mode Bar -->
+    <section class="nav-section">
+      <div class="nav-bar">
+        <button type="button" id="btnPrev" class="nav-btn">&lt;&lt; Trái</button>
+        <button type="button" id="btnMode" class="mode-btn">Máy đo Bục (T)</button>
+        <button type="button" id="btnNext" class="nav-btn">Phải &gt;&gt;</button>
+      </div>
+      <div class="nav-meta">
+        <span id="lblRange" class="range-text">Hiển thị: 2.2 – 3.9</span>
+        <span id="lblOfflineStatus" class="status-pill">Sẵn sàng</span>
+      </div>
+    </section>
+
+    <!-- 3x6 Touch Grid -->
+    <main id="gridContainer" class="grid-container" aria-label="Bảng giá trị đo"></main>
+  </div>
+
+  <!-- History Modal / Sheet -->
+  <div id="historyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="historyTitle">Sổ lịch sử đo</h2>
+        <div class="modal-actions">
+          <button type="button" id="btnCopyHistory" class="icon-action">Sao chép</button>
+          <button type="button" id="btnExportCsv" class="icon-action">CSV</button>
+          <button type="button" id="btnClearHistory" class="icon-action danger">Xóa hết</button>
+          <button type="button" id="btnCloseHistory" class="icon-action close">Đóng</button>
+        </div>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </div>
+
+  <!-- Confirm Clear Dialog -->
+  <div id="confirmModal" class="modal-backdrop center hidden" role="alertdialog" aria-modal="true">
+    <div class="confirm-box">
+      <h3>Xóa toàn bộ sổ?</h3>
+      <p>Hành động này sẽ xóa hết các bản ghi đã lưu trên thiết bị.</p>
+      <div class="confirm-actions">
+        <button type="button" id="btnConfirmCancel" class="icon-action">Hủy</button>
+        <button type="button" id="btnConfirmOk" class="icon-action danger">Xóa hết</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
